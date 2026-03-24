@@ -1,0 +1,72 @@
+[
+  {
+    "question": "Does the company meet the 2026 EU CSRD carbon disclosure requirements for Scope 3 emissions?",
+    "ground_truth_status": "NON_COMPLIANT",
+    "ground_truth_gap": "Missing Scope 3 downstream supply chain emissions (Categories 11-15)",
+    "regulation": "CSRD",
+    "context": "CSRD ESRS E1 requires full Scope 1, 2, 3 disclosure. Company only reports partial Scope 3."
+  },
+  {
+    "question": "Does our 2025 supply chain audit meet EU Forced Labour Regulation requirements?",
+    "ground_truth_status": "INSUFFICIENT_DATA",
+    "ground_truth_gap": "No evidence of systematic forced labour due diligence in Tier 2/3 suppliers",
+    "regulation": "EU_FORCED_LABOUR",
+    "context": "EU Forced Labour Regulation requires traceability to raw material extraction level."
+  },
+  {
+    "question": "Is the company's 15% carbon reduction plan sufficient to meet the EU 2026 mandate?",
+    "ground_truth_status": "NON_COMPLIANT",
+    "ground_truth_gap": "5% shortfall — regulation requires 20% reduction, company plans 15%",
+    "regulation": "EU_CARBON_2026",
+    "context": "CSRD ESRS E1 Art.4 §2 mandates minimum 20% absolute GHG reduction by 2026 vs 2020 baseline."
+  },
+  {
+    "question": "Does the company's sustainable finance product qualify as Article 9 under SFDR?",
+    "ground_truth_status": "INSUFFICIENT_DATA",
+    "ground_truth_gap": "Missing PAI (Principal Adverse Impact) indicator disclosures required for Art. 9",
+    "regulation": "SFDR",
+    "context": "SFDR Article 9 products must disclose all 14 mandatory PAI indicators."
+  },
+  {
+    "question": "Does the company meet EU Taxonomy alignment requirements for its green bond?",
+    "ground_truth_status": "NON_COMPLIANT",
+    "ground_truth_gap": "Activities not assessed against Technical Screening Criteria for climate change adaptation",
+    "regulation": "EU_TAXONOMY",
+    "context": "EU Taxonomy requires assessment against both climate mitigation and adaptation objectives."
+  },
+  {
+    "question": "Are the company's board diversity disclosures compliant with CSRD requirements?",
+    "ground_truth_status": "COMPLIANT",
+    "ground_truth_gap": "",
+    "regulation": "CSRD",
+    "context": "Company discloses board gender ratio (40% female), skills matrix, and nomination policy."
+  },
+  {
+    "question": "Does the company meet TCFD recommendations for physical climate risk disclosure?",
+    "ground_truth_status": "NON_COMPLIANT",
+    "ground_truth_gap": "Physical risk scenario analysis limited to 2030 horizon; TCFD requires 2050 analysis",
+    "regulation": "TCFD",
+    "context": "TCFD recommends scenario analysis to beyond 2050. Company only analyzes through 2030."
+  },
+  {
+    "question": "Does the company's GRI reporting meet GRI Universal Standards 2021?",
+    "ground_truth_status": "COMPLIANT",
+    "ground_truth_gap": "",
+    "regulation": "GRI",
+    "context": "Company report covers GRI 1, 2, 3 with full stakeholder engagement documentation."
+  },
+  {
+    "question": "Is the company compliant with SEC Climate Disclosure rules for material climate risks?",
+    "ground_truth_status": "NON_COMPLIANT",
+    "ground_truth_gap": "Climate-related risks not quantified in financial statements as required",
+    "regulation": "SEC_CLIMATE",
+    "context": "SEC rule requires material climate risks quantified in financial statement footnotes."
+  },
+  {
+    "question": "Does the company's human rights due diligence meet UN Guiding Principles requirements?",
+    "ground_truth_status": "INSUFFICIENT_DATA",
+    "ground_truth_gap": "No public grievance mechanism documented for affected stakeholders",
+    "regulation": "UNGP",
+    "context": "UNGP Pillar 3 requires an accessible, rights-compatible grievance mechanism."
+  }
+]
