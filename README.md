@@ -1,4 +1,7 @@
 # Bank AI Act Auditor
+**[Try the live demo](https://agentic-rag-eu-ai-act-banking.streamlit.app/)**
+Describe a bank's AI system for a full audit, or ask a question such as "Can we train on client data?"
+
 
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
