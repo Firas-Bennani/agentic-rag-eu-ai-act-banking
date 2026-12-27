@@ -16,11 +16,11 @@ instead of guessing.
 | | Basic RAG | This auditor (AI) | Rule-based mode |
 |---|---|---|---|
 | Correct risk class | 16/20 | 20/20 | 20/20 |
-| Cited the expected provision | 12/16 | 16/16 | 16/16 |
-| Citations that are genuine | 17/20 | 29/29 | 26/26 |
+| Cited the expected provision | 11/16 | 16/16 | 16/16 |
+| Citations that are genuine | 18/21 | 27/27 | 26/26 |
 | Failed runs | 0 | 0 | 0 |
-| Median time | 7.2 s | 29.0 s | 0.5 s |
-| Tokens per audit | 1,183 | 6,057 | 0 |
+| Median time | 7.3 s | 29.9 s | 0.6 s |
+| Tokens per audit | 1,194 | 7,006 | 0 |
 | Cost per audit | not configured | not configured | not configured |
 
 20 cases, `google_genai:gemini-3.5-flash-lite`, 2026-12-27. The rules were written with these cases in view.
