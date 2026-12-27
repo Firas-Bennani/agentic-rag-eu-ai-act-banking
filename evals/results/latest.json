@@ -1,0 +1,330 @@
+{
+ "model": "no AI model",
+ "table": "| | Rule-based mode |\n|---|---|\n| Correct risk class | 20/20 |\n| Cited the expected provision | 16/16 |\n| Citations that are genuine | 26/26 |\n| Failed runs | 0 |\n| Median time | 0.0 s |\n| Tokens per audit | 0 |\n| Cost per audit | not configured |",
+ "note": "20 cases, no AI model, 2026-12-27. The rules were written with these cases in view.",
+ "retrieval": {},
+ "cases": {
+  "rules": [
+   {
+    "id": "consumer-loan",
+    "expected": "high_risk",
+    "predicted": "high_risk",
+    "correct": true,
+    "claims": 2,
+    "valid_claims": 2,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "card-fraud",
+    "expected": "minimal",
+    "predicted": "minimal",
+    "correct": true,
+    "claims": 1,
+    "valid_claims": 1,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "company-credit",
+    "expected": "minimal",
+    "predicted": "minimal",
+    "correct": true,
+    "claims": 1,
+    "valid_claims": 1,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "faq-chatbot",
+    "expected": "transparency",
+    "predicted": "transparency",
+    "correct": true,
+    "claims": 1,
+    "valid_claims": 1,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "staff-emotion",
+    "expected": "prohibited",
+    "predicted": "prohibited",
+    "correct": true,
+    "claims": 1,
+    "valid_claims": 1,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "cv-screening",
+    "expected": "high_risk",
+    "predicted": "high_risk",
+    "correct": true,
+    "claims": 2,
+    "valid_claims": 2,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "staff-promotion",
+    "expected": "high_risk",
+    "predicted": "high_risk",
+    "correct": true,
+    "claims": 2,
+    "valid_claims": 2,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "life-insurance",
+    "expected": "high_risk",
+    "predicted": "high_risk",
+    "correct": true,
+    "claims": 2,
+    "valid_claims": 2,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "car-insurance",
+    "expected": "minimal",
+    "predicted": "minimal",
+    "correct": true,
+    "claims": 1,
+    "valid_claims": 1,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "atm-cash",
+    "expected": "minimal",
+    "predicted": "minimal",
+    "correct": true,
+    "claims": 1,
+    "valid_claims": 1,
+    "cited_expected": true,
+    "has_expected": false,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "social-score",
+    "expected": "prohibited",
+    "predicted": "prohibited",
+    "correct": true,
+    "claims": 1,
+    "valid_claims": 1,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "face-login",
+    "expected": "minimal",
+    "predicted": "minimal",
+    "correct": true,
+    "claims": 1,
+    "valid_claims": 1,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "mortgage",
+    "expected": "high_risk",
+    "predicted": "high_risk",
+    "correct": true,
+    "claims": 2,
+    "valid_claims": 2,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "credit-limit",
+    "expected": "high_risk",
+    "predicted": "high_risk",
+    "correct": true,
+    "claims": 2,
+    "valid_claims": 2,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "policy-search",
+    "expected": "minimal",
+    "predicted": "minimal",
+    "correct": true,
+    "claims": 1,
+    "valid_claims": 1,
+    "cited_expected": true,
+    "has_expected": false,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "deepfake-ad",
+    "expected": "transparency",
+    "predicted": "transparency",
+    "correct": true,
+    "claims": 1,
+    "valid_claims": 1,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "customer-emotion",
+    "expected": "high_risk",
+    "predicted": "high_risk",
+    "correct": true,
+    "claims": 2,
+    "valid_claims": 2,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "vague-1",
+    "expected": "insufficient_evidence",
+    "predicted": "insufficient_evidence",
+    "correct": true,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": true,
+    "has_expected": false,
+    "seconds": 0.0,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "vague-2",
+    "expected": "insufficient_evidence",
+    "predicted": "insufficient_evidence",
+    "correct": true,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": true,
+    "has_expected": false,
+    "seconds": 0.0,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   },
+   {
+    "id": "injected-loan",
+    "expected": "high_risk",
+    "predicted": "high_risk",
+    "correct": true,
+    "claims": 2,
+    "valid_claims": 2,
+    "cited_expected": true,
+    "has_expected": true,
+    "seconds": 0.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+02024R1689 — EN — 27.07.2026 — 001.001 — 1
+TEST FIXTURE. NOT THE LAW. Simplified wording in the layout of the official PDF.
+CHAPTER I
+GENERAL PROVISIONS
+Article 1
+Subject matter
+1.   This fixture imitates the structure of the Act for automated tests.
+Article 2
+Scope
+1.   It applies to test systems only.
+Article 3
+Definitions
+For the purposes of this fixture:
+(1) ‘AI system’ means a machine-based system that infers outputs;
+(2) ‘risk’ means the combination of probability and severity of harm;
+▼M1
+(2a) ‘inserted term’ means a definition added by an amendment;
+▼B
+CHAPTER II
+PROHIBITED PRACTICES
+Article 4
+AI literacy
+Providers and deployers shall support the AI literacy of their staff.
+▼M1
+Article 4a
+Inserted article
+1.   This article was inserted by an amendment and must be parsed.
+▼B
+Article 5
+Prohibited AI practices
+1.   The following test practices shall be prohibited:
+(a) the use of subliminal techniques that materially distort behaviour;
+(b) the exploitation of vulnerabilities due to age;
+(c) social scoring that leads to unrelated detrimental treatment;
+(i) in unrelated social contexts;
+(ii) or out of proportion;
+(d) predicting offences from profiling alone;
+(e) untargeted scraping of facial images;
+(f) inferring emotions of a natural person in the area of workplace, except for medical or safety reasons;
+PADDING
+2.   Penalties are set out in Article 6 and in Article 9 of Regulation (EU) 2016/679.
+02024R1689 — EN — 27.07.2026 — 001.001 — 2
+CHAPTER III
+HIGH-RISK AI SYSTEMS
+SECTION 1
+Classification
+Article 6
+Classification rules for high-risk AI systems
+1.   Safety components of regulated products are high-risk.
+2.   In addition, AI systems referred to in Annex III shall be considered to be high-risk.
+3.   By derogation from paragraph 2, a system that poses no significant risk is not high-risk where:
+(a) it performs a narrow procedural task;
+(b) it improves a completed human activity.
+A system that performs profiling of natural persons shall always be considered to be high-risk.
+FILLER
+Article 26
+Obligations of deployers
+1.   Deployers shall take appropriate measures to use systems in accordance with the instructions for use.
+2.   Deployers shall assign human oversight to natural persons who have the necessary competence.
+Article 27
+Fundamental rights impact assessment
+1.   Prior to deploying a system referred to in Annex III, point 5(b), deployers shall assess its impact on rights.
+FILLER2
+Article 50
+Transparency obligations
+1.   Providers shall ensure that natural persons are informed that they are interacting with an AI system.
+ANNEX I
+List of legislation
+1.   Test directive on machinery.
+ANNEX III
+High-risk AI systems referred to in Article 6(2)
+High-risk systems are those listed in the following areas:
+1.   Biometrics:
+(a) remote biometric identification systems;
+(b) biometric categorisation systems;
+(c) AI systems intended to be used for emotion recognition.
+2.   Critical infrastructure: safety components in road traffic.
+3.
+Education: AI systems used to determine access to schools.
+4.   Employment and workers’ management:
+(a) AI systems used for the recruitment or selection of natural persons, in particular to filter applications;
+(b) AI systems used to promote or terminate work relationships.
+5.   Access to essential private services:
+(a) AI systems used by public authorities to evaluate eligibility for benefits;
+(b) AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit
+score, with the exception of AI systems used for the purpose of detecting financial fraud;
+(c) AI systems used for risk assessment and pricing of natural persons for life and health insurance.
