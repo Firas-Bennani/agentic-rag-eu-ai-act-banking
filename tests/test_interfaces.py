@@ -71,7 +71,7 @@ def press(app, label):
 def test_web_app_audit_and_approval(make, monkeypatch):
     app = open_app(make(), monkeypatch)
     app.text_area(key="description").set_value(LOAN).run()
-    press(app, "Run audit")
+    press(app, "Run")
     assert not app.exception and any("Your decision" in s.value for s in app.subheader)
     press(app, "Approve draft")
     assert "Enter your name" in app.error[0].value
@@ -82,10 +82,10 @@ def test_web_app_audit_and_approval(make, monkeypatch):
 
 def test_web_app_survives_empty_input_and_failure(make, crash, monkeypatch):
     app = open_app(make(Classification=crash), monkeypatch)
-    press(app, "Run audit")
+    press(app, "Run")
     assert "first" in app.warning[0].value
     app.text_area(key="description").set_value(LOAN).run()
-    press(app, "Run audit")
+    press(app, "Run")
     assert not app.exception and "did not answer" in app.error[0].value
 
 
@@ -94,9 +94,9 @@ def test_web_app_daily_limit(make, monkeypatch):
     auditor = make()
     app = open_app(auditor, monkeypatch)
     app.text_area(key="description").set_value(LOAN).run()
-    press(app, "Run audit")
+    press(app, "Run")
     calls = len(auditor.llm.calls)
-    press(app, "Run audit")
+    press(app, "Run")
     assert "today's limit" in app.warning[0].value and len(auditor.llm.calls) == calls
 
 

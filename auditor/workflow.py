@@ -10,6 +10,7 @@ Any model failure goes straight to the report, which then abstains.
 import hashlib
 import json
 import operator
+import re
 import sqlite3
 import time
 import uuid
@@ -65,17 +66,24 @@ def show(provisions: list[Provision]) -> str:
 
 
 QUESTIONS = {
-    "purpose": "What does the system do, and what is its result used for?",
-    "use_cases": "What is it used for: loans, fraud, hiring, customer service, or something else?",
-    "affected_people": "Who does it assess or affect: individuals, companies or employees?",
-    "role": "Did the bank build it, or buy it from a supplier?",
+    r"purpose|function|goal|what .*does|decision": "What does the system do, and what is its result used for?",
+    r"affect|people|subject|person|who": "Who does it assess or affect: individuals, companies or employees?",
+    r"use.?case|domain|area": "What is it used for: loans, fraud, hiring, customer service, or something else?",
+    r"role|provider|deployer|built|supplier|vendor": "Did the bank build it, or buy it from a supplier?",
+    r"data|input": "What data does it use?",
+    r"oversight|human|review": "Who checks its results, and can they overrule it?",
 }
 
 
 def as_questions(missing: list[str]) -> list[str]:
-    """Models sometimes answer with field names. Users should only see questions."""
-    asked = [QUESTIONS.get(m.strip().lower().replace(" ", "_"), m) for m in missing if m.strip()]
-    return list(dict.fromkeys(asked)) or [QUESTIONS["purpose"], QUESTIONS["affected_people"]]
+    """Models sometimes answer with labels such as "affected_people". Users should only see questions."""
+    asked = []
+    for item in (m.strip() for m in missing):
+        if item.endswith("?") and " " in item:
+            asked.append(item)
+        else:
+            asked += [q for pattern, q in QUESTIONS.items() if re.search(pattern, item, re.I)][:1]
+    return list(dict.fromkeys(asked)) or list(QUESTIONS.values())[:2]
 
 
 class Auditor:

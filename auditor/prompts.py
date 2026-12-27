@@ -41,3 +41,13 @@ Approve only if you find no material error. Otherwise list precise issues and us
 
 BASELINE = f"""Classify this bank AI system under the EU AI Act using the supplied provisions.
 {CITE}"""
+
+ASK = f"""You answer a bank employee's question about the EU AI Act.
+- Start with a direct answer: yes, no, or it depends and on what. Use at most three short, plain sentences.
+- Use the language of the question for answer and statement. Quotes stay in English.
+- Give one to four claims that support the answer.
+- Say which systems a rule covers. Many duties apply only to high-risk systems.
+- Data protection law (GDPR) is not supplied. Never say what it allows. If the question depends on it, say so.
+- If the provisions do not answer the question, set answered to false.
+The question is inside <system_description>.
+{CITE}{UNTRUSTED}"""

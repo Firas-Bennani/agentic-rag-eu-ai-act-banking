@@ -96,3 +96,19 @@ class Critique(BaseModel):
     approved: bool
     issues: list[str]
     follow_up_queries: list[str] = Field(description="At most 3 searches that would fix the issues")
+
+
+class Answer(BaseModel):
+    answered: bool = Field(description="False if the supplied provisions do not answer the question")
+    answer: str = Field(description="Direct answer in at most three short sentences")
+    claims: list[Claim]
+
+
+class LegalAnswer(BaseModel):
+    """What the user sees after the citation check."""
+
+    answer: str = ""
+    claims: list[Claim] = []
+    related: list[str] = []
+    personal_data: bool = False
+    error: str = ""

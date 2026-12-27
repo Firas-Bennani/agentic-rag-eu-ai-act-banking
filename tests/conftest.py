@@ -8,7 +8,7 @@ from auditor.config import settings
 from auditor.corpus import load, parse
 from auditor.llm import LLMError
 from auditor.retrieval import Retriever, tokenize
-from auditor.schemas import Classification, Critique, GapAnalysis, SystemProfile
+from auditor.schemas import Answer, Classification, Critique, GapAnalysis, SystemProfile
 from auditor.workflow import Auditor
 
 LOAN = "A vendor model scores individuals who apply for loans. A trained loan officer reviews every score."
@@ -67,7 +67,7 @@ class FakeLLM:
         } | overrides  # fmt: skip
 
     def structured(self, system, user, schema):
-        assert schema in (SystemProfile, Classification, GapAnalysis, Critique)
+        assert schema in (SystemProfile, Classification, GapAnalysis, Critique, Answer)
         self.calls.append((schema.__name__, user))
         answer = self.answers[schema.__name__]
         if isinstance(answer, list):

@@ -132,7 +132,16 @@ def test_waiting_audit_survives_a_restart(retriever, tmp_path, monkeypatch):
     assert restarted.llm.calls == [] and "Amina" in restarted.state(audit)["report"]
 
 
-@pytest.mark.parametrize("missing", [["purpose", "affected_people"], [], ["Purpose", "purpose", " "]])
+@pytest.mark.parametrize(
+    "missing",
+    [
+        ["purpose", "affected_people"],
+        ["purpose of the system", "affected people"],
+        ["n/a"],
+        [],
+        ["Purpose", "purpose", " "],
+    ],
+)
 def test_users_see_questions_and_never_field_names(make, missing):
     profile = dict(purpose="Unknown", use_cases=["other"], affected_people="unknown", role="unknown",
                    enough_information=False, missing_information=missing)  # fmt: skip

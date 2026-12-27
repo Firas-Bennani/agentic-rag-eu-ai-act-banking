@@ -1,6 +1,7 @@
 import json
 import os
 from datetime import UTC, datetime
+from hashlib import sha256
 
 import streamlit as st
 
@@ -15,6 +16,7 @@ except FileNotFoundError:
     pass
 
 from auditor import ui  # noqa: E402
+from auditor.ask import ask, is_question  # noqa: E402
 from auditor.config import ROOT, settings  # noqa: E402
 from auditor.report import DISCLAIMER  # noqa: E402
 from auditor.service import get_auditor  # noqa: E402
@@ -46,8 +48,14 @@ RULE_STEPS = AI_STEPS | {"classify": "Matched the system with the law", "critic"
 
 
 @st.cache_resource(show_spinner="Loading the EU AI Act. The first start can take a few minutes...")
-def load_auditor():
+def load_auditor(version: str):
+    """The version changes with the code, so an update never leaves the old auditor in memory."""
     return get_auditor()
+
+
+def code_version() -> str:
+    files = sorted((ROOT / "auditor").glob("*.py"))
+    return sha256(b"".join(f.read_bytes() for f in files)).hexdigest()
 
 
 @st.cache_resource
@@ -69,7 +77,7 @@ def allow_run() -> bool:
 
 
 try:
-    auditor = load_auditor()
+    auditor = load_auditor(code_version())
 except FileNotFoundError as e:
     st.error(str(e))
     st.stop()
@@ -110,8 +118,8 @@ def show_audit(audit_id: str) -> None:
     if c["risk"] == "insufficient_evidence" and missing:
         st.subheader("Answer these in your description")
         st.caption(
-            "This tool audits an AI system that you describe. It does not answer general legal questions, and it "
-            "covers the EU AI Act only, not data protection law (GDPR)."
+            "To audit a system, describe what it does and who it affects. You can also ask a question about the AI "
+            "Act, such as: Can we train on client data?"
         )
         st.markdown("\n".join(f"- {m}" for m in missing) if rules_mode else "")
         if not rules_mode:
@@ -187,30 +195,59 @@ def pick_example() -> None:
     if ss.example:
         ss.description = EXAMPLES[ss.example]
         ss.pop("audit_id", None)
+        ss.pop("answer", None)
+
+
+def show_answer(result) -> None:
+    if result.error:
+        st.error("The AI model did not answer. Wait a minute and try again.")
+    elif result.answer:
+        st.html(ui.answer(result.answer))
+    elif rules_mode:
+        st.info("Direct answers need the AI mode. These are the closest rules.")
+    else:
+        st.info(
+            "The AI Act rules found do not clearly answer this, so nothing was guessed. These are the closest rules."
+        )
+    if result.personal_data:
+        st.html(ui.data_protection_note())
+    if result.claims:
+        st.subheader("Why")
+        st.html(ui.claims([c.model_dump() for c in result.claims]))
+    else:
+        for p in auditor.retriever.get(result.related):
+            st.html(ui.provision(p))
+    st.caption("Want a full audit? Describe the AI system: what it does, who it affects and who built it.")
 
 
 with audit_tab:
     st.pills("Try an example", list(EXAMPLES), key="example", on_change=pick_example)
     description = st.text_area(
-        "Describe the AI system",
+        "Describe an AI system, or ask a question about the AI Act",
         key="description",
         height=130,
         max_chars=settings.max_description_chars,
         placeholder="What does it do? Who does it assess? Who built it? How do people check it?",
         help="Describe one system, for example: 'A supplier's model scores people who apply for loans.'",
     )
-    if st.button("Run audit", type="primary"):
+    if st.button("Run", type="primary"):
         ss.pop("audit_id", None)
+        ss.pop("answer", None)
         if not description.strip():
             st.warning("Describe the AI system first, or pick an example.")
         elif not allow_run():
             st.warning("The demo has reached today's limit for AI audits. Please come back tomorrow.")
+        elif is_question(description):
+            with st.spinner("Searching the law..."):
+                ss.answer = ask(auditor.retriever, auditor.llm, description)
         else:
             with st.status("Auditing...") as box:
                 ss.audit_id = auditor.start(description, on_step=lambda n: box.write(steps[n]))
                 box.update(label="Audit finished", state="complete")
     if "audit_id" in ss:
         show_audit(ss.audit_id)
+    elif "answer" in ss:
+        show_answer(ss.answer)
 
 with law_tab:
     query = st.text_input("Search the EU AI Act", placeholder="For example: human oversight of credit scoring")

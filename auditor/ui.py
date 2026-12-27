@@ -58,6 +58,22 @@ def verdict(classification: dict) -> str:
     )
 
 
+def answer(text: str) -> str:
+    return (
+        '<div class="verdict" style="background:#edf2ff;border-color:#1f4fd840">'
+        f'<div class="risk" style="color:#1f4fd8">Answer</div><p>{escape(text)}</p></div>'
+    )
+
+
+def data_protection_note() -> str:
+    return (
+        '<div class="verdict" style="background:#fff4e5;border-color:#9a4a0040"><p><strong>Personal data: the AI Act '
+        "is only half of the answer.</strong></p><p>Data protection law (GDPR) also applies, and this tool does not "
+        "cover it (Art. 2(7) of the AI Act). Before you use client data, ask your data protection officer about the "
+        "legal basis, what clients were told, how little data you need, and how to delete it later.</p></div>"
+    )
+
+
 def facts(items: list[dict]) -> str:
     cards = "".join(
         f'<div class="card"><b>{escape(f["label"])}</b>{escape(f["text"])}'
