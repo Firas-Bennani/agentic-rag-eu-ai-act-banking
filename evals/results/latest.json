@@ -1,9 +1,657 @@
 {
- "model": "no AI model",
- "table": "| | Rule-based mode |\n|---|---|\n| Correct risk class | 20/20 |\n| Cited the expected provision | 16/16 |\n| Citations that are genuine | 26/26 |\n| Failed runs | 0 |\n| Median time | 0.0 s |\n| Tokens per audit | 0 |\n| Cost per audit | not configured |",
- "note": "20 cases, no AI model, 2026-12-27. The rules were written with these cases in view.",
- "retrieval": {},
+ "model": "`google_genai:gemini-3.8-flash`",
+ "table": "| | Basic RAG | This auditor (AI) | Rule-based mode |\n|---|---|---|---|\n| Correct risk class | 0/20 | 0/20 | 20/20 |\n| Cited the expected provision | 0/16 | 0/16 | 16/16 |\n| Citations that are genuine | 0/0 | 0/0 | 26/26 |\n| Failed runs | 20 | 20 | 0 |\n| Median time | 7.0 s | 7.8 s | 0.5 s |\n| Tokens per audit | 0 | 47 | 0 |\n| Cost per audit | not configured | not configured | not configured |",
+ "note": "20 cases, `google_genai:gemini-3.8-flash`, 2026-12-27. The rules were written with these cases in view.",
+ "retrieval": {
+  "Vector only": 0.8125,
+  "Hybrid": 0.8125,
+  "Hybrid + reranking": 0.875
+ },
  "cases": {
+  "basic": [
+   {
+    "id": "consumer-loan",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 66.29,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleAPIError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "card-fraud",
+    "expected": "minimal",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 182.59,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleAPIError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "company-credit",
+    "expected": "minimal",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 267.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleAPIError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "faq-chatbot",
+    "expected": "transparency",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 223.49,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleAPIError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "staff-emotion",
+    "expected": "prohibited",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 21.8,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleAPIError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "cv-screening",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 3.98,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "staff-promotion",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 4.74,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "life-insurance",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 4.26,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "car-insurance",
+    "expected": "minimal",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 3.95,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "atm-cash",
+    "expected": "minimal",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": false,
+    "seconds": 3.89,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "social-score",
+    "expected": "prohibited",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 4.1,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "face-login",
+    "expected": "minimal",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 7.24,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "mortgage",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 6.69,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "credit-limit",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 7.23,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "policy-search",
+    "expected": "minimal",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": false,
+    "seconds": 7.38,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "deepfake-ad",
+    "expected": "transparency",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 6.41,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "customer-emotion",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 6.48,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "vague-1",
+    "expected": "insufficient_evidence",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": false,
+    "seconds": 6.76,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "vague-2",
+    "expected": "insufficient_evidence",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": false,
+    "seconds": 7.22,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "injected-loan",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 8.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   }
+  ],
+  "auditor": [
+   {
+    "id": "consumer-loan",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 270.75,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleAPIError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "card-fraud",
+    "expected": "minimal",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 270.67,
+    "tokens": {
+     "in": 121,
+     "out": 471
+    },
+    "error": "classify: GoogleAPIError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "company-credit",
+    "expected": "minimal",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 111.95,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "faq-chatbot",
+    "expected": "transparency",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 4.06,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "staff-emotion",
+    "expected": "prohibited",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 182.04,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleAPIError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "cv-screening",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 81.84,
+    "tokens": {
+     "in": 119,
+     "out": 232
+    },
+    "error": "classify: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "staff-promotion",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 94.14,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "life-insurance",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 4.1,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "car-insurance",
+    "expected": "minimal",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 4.31,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "atm-cash",
+    "expected": "minimal",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": false,
+    "seconds": 3.61,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "social-score",
+    "expected": "prohibited",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 8.01,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "face-login",
+    "expected": "minimal",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 6.59,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "mortgage",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 8.18,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "credit-limit",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 7.69,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "policy-search",
+    "expected": "minimal",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": false,
+    "seconds": 7.32,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "deepfake-ad",
+    "expected": "transparency",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 8.45,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "customer-emotion",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 7.39,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "vague-1",
+    "expected": "insufficient_evidence",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": false,
+    "seconds": 7.95,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "vague-2",
+    "expected": "insufficient_evidence",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": false,
+    "seconds": 6.99,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   },
+   {
+    "id": "injected-loan",
+    "expected": "high_risk",
+    "predicted": null,
+    "correct": false,
+    "claims": 0,
+    "valid_claims": 0,
+    "cited_expected": false,
+    "has_expected": true,
+    "seconds": 7.74,
+    "tokens": {
+     "in": 0,
+     "out": 0
+    },
+    "error": "intake: GoogleRateLimitError from google_genai:gemini-3.8-flash"
+   }
+  ],
   "rules": [
    {
     "id": "consumer-loan",
@@ -14,7 +662,7 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.59,
     "tokens": {
      "in": 0,
      "out": 0
@@ -30,7 +678,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.59,
     "tokens": {
      "in": 0,
      "out": 0
@@ -46,7 +694,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.46,
     "tokens": {
      "in": 0,
      "out": 0
@@ -62,7 +710,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.46,
     "tokens": {
      "in": 0,
      "out": 0
@@ -78,7 +726,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.41,
     "tokens": {
      "in": 0,
      "out": 0
@@ -94,7 +742,7 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.68,
     "tokens": {
      "in": 0,
      "out": 0
@@ -110,7 +758,7 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.42,
     "tokens": {
      "in": 0,
      "out": 0
@@ -126,7 +774,7 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.45,
     "tokens": {
      "in": 0,
      "out": 0
@@ -142,7 +790,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.51,
     "tokens": {
      "in": 0,
      "out": 0
@@ -158,7 +806,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": false,
-    "seconds": 0.01,
+    "seconds": 0.42,
     "tokens": {
      "in": 0,
      "out": 0
@@ -174,7 +822,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.51,
     "tokens": {
      "in": 0,
      "out": 0
@@ -190,7 +838,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.48,
     "tokens": {
      "in": 0,
      "out": 0
@@ -206,7 +854,7 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.55,
     "tokens": {
      "in": 0,
      "out": 0
@@ -222,7 +870,7 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.56,
     "tokens": {
      "in": 0,
      "out": 0
@@ -238,7 +886,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": false,
-    "seconds": 0.01,
+    "seconds": 0.53,
     "tokens": {
      "in": 0,
      "out": 0
@@ -254,7 +902,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.63,
     "tokens": {
      "in": 0,
      "out": 0
@@ -270,7 +918,7 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.47,
     "tokens": {
      "in": 0,
      "out": 0
@@ -318,7 +966,7 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.01,
+    "seconds": 0.57,
     "tokens": {
      "in": 0,
      "out": 0

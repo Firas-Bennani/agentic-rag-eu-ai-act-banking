@@ -13,23 +13,27 @@ instead of guessing.
 ## Results
 
 <!-- results:start -->
-| | Rule-based mode |
-|---|---|
-| Correct risk class | 20/20 |
-| Cited the expected provision | 16/16 |
-| Citations that are genuine | 26/26 |
-| Failed runs | 0 |
-| Median time | 0.0 s |
-| Tokens per audit | 0 |
-| Cost per audit | not configured |
+| | Basic RAG | This auditor (AI) | Rule-based mode |
+|---|---|---|---|
+| Correct risk class | 0/20 | 0/20 | 20/20 |
+| Cited the expected provision | 0/16 | 0/16 | 16/16 |
+| Citations that are genuine | 0/0 | 0/0 | 26/26 |
+| Failed runs | 20 | 20 | 0 |
+| Median time | 7.0 s | 7.8 s | 0.5 s |
+| Tokens per audit | 0 | 47 | 0 |
+| Cost per audit | not configured | not configured | not configured |
 
-20 cases, no AI model, 2026-12-27. The rules were written with these cases in view.
+20 cases, `google_genai:gemini-3.8-flash`, 2026-12-27. The rules were written with these cases in view.
 <!-- results:end -->
 
 **Search**, on the real law:
 
 <!-- retrieval:start -->
-*Not measured yet. Run the **Evaluate** workflow in the Actions tab.*
+| Search | Expected rule found in the top 8 |
+|---|---|
+| Vector only | 81% |
+| Hybrid | 81% |
+| Hybrid + reranking | 88% |
 <!-- retrieval:end -->
 
 **Rule-based mode on new wording.** The dangerous mistake is being too lenient, such as calling a high-risk system
