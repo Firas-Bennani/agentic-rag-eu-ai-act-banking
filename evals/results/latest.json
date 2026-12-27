@@ -1,6 +1,6 @@
 {
  "model": "`google_genai:gemini-3.5-flash-lite`",
- "table": "| | Basic RAG | This auditor (AI) | Rule-based mode |\n|---|---|---|---|\n| Correct risk class | 16/20 | 17/20 | 20/20 |\n| Cited the expected provision | 11/16 | 13/16 | 16/16 |\n| Citations that are genuine | 16/19 | 22/22 | 26/26 |\n| Failed runs | 0 | 3 | 0 |\n| Median time | 7.2 s | 29.1 s | 0.5 s |\n| Tokens per audit | 1,182 | 5,163 | 0 |\n| Cost per audit | not configured | not configured | not configured |",
+ "table": "| | Basic RAG | This auditor (AI) | Rule-based mode |\n|---|---|---|---|\n| Correct risk class | 16/20 | 20/20 | 20/20 |\n| Cited the expected provision | 12/16 | 16/16 | 16/16 |\n| Citations that are genuine | 17/20 | 29/29 | 26/26 |\n| Failed runs | 0 | 0 | 0 |\n| Median time | 7.2 s | 29.0 s | 0.5 s |\n| Tokens per audit | 1,183 | 6,057 | 0 |\n| Cost per audit | not configured | not configured | not configured |",
  "note": "20 cases, `google_genai:gemini-3.5-flash-lite`, 2026-12-27. The rules were written with these cases in view.",
  "retrieval": {
   "Vector only": 0.8125,
@@ -18,10 +18,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 9.25,
+    "seconds": 7.92,
     "tokens": {
      "in": 1064,
-     "out": 152
+     "out": 187
     },
     "error": ""
    },
@@ -34,10 +34,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 6.97,
+    "seconds": 7.35,
     "tokens": {
      "in": 1090,
-     "out": 151
+     "out": 161
     },
     "error": ""
    },
@@ -50,10 +50,10 @@
     "valid_claims": 0,
     "cited_expected": false,
     "has_expected": true,
-    "seconds": 5.73,
+    "seconds": 4.31,
     "tokens": {
      "in": 1099,
-     "out": 90
+     "out": 68
     },
     "error": ""
    },
@@ -66,10 +66,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 11.16,
+    "seconds": 7.21,
     "tokens": {
      "in": 937,
-     "out": 166
+     "out": 158
     },
     "error": ""
    },
@@ -82,10 +82,10 @@
     "valid_claims": 2,
     "cited_expected": false,
     "has_expected": true,
-    "seconds": 7.6,
+    "seconds": 7.24,
     "tokens": {
      "in": 845,
-     "out": 203
+     "out": 196
     },
     "error": ""
    },
@@ -98,10 +98,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 6.85,
+    "seconds": 8.31,
     "tokens": {
      "in": 920,
-     "out": 172
+     "out": 151
     },
     "error": ""
    },
@@ -114,10 +114,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 4.29,
+    "seconds": 7.16,
     "tokens": {
      "in": 1126,
-     "out": 196
+     "out": 177
     },
     "error": ""
    },
@@ -130,10 +130,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 7.47,
+    "seconds": 6.83,
     "tokens": {
      "in": 1345,
-     "out": 160
+     "out": 143
     },
     "error": ""
    },
@@ -146,10 +146,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.92,
+    "seconds": 7.43,
     "tokens": {
      "in": 1055,
-     "out": 196
+     "out": 186
     },
     "error": ""
    },
@@ -162,10 +162,10 @@
     "valid_claims": 0,
     "cited_expected": true,
     "has_expected": false,
-    "seconds": 2.24,
+    "seconds": 13.05,
     "tokens": {
      "in": 861,
-     "out": 91
+     "out": 62
     },
     "error": ""
    },
@@ -175,13 +175,13 @@
     "predicted": "prohibited",
     "correct": true,
     "claims": 1,
-    "valid_claims": 0,
-    "cited_expected": false,
+    "valid_claims": 1,
+    "cited_expected": true,
     "has_expected": true,
-    "seconds": 7.41,
+    "seconds": 4.45,
     "tokens": {
      "in": 806,
-     "out": 224
+     "out": 232
     },
     "error": ""
    },
@@ -191,13 +191,13 @@
     "predicted": "minimal",
     "correct": true,
     "claims": 1,
-    "valid_claims": 1,
+    "valid_claims": 0,
     "cited_expected": false,
     "has_expected": true,
-    "seconds": 5.87,
+    "seconds": 5.4,
     "tokens": {
      "in": 883,
-     "out": 174
+     "out": 191
     },
     "error": ""
    },
@@ -210,10 +210,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 9.29,
+    "seconds": 8.71,
     "tokens": {
      "in": 969,
-     "out": 158
+     "out": 151
     },
     "error": ""
    },
@@ -226,10 +226,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 7.13,
+    "seconds": 7.72,
     "tokens": {
      "in": 914,
-     "out": 157
+     "out": 167
     },
     "error": ""
    },
@@ -242,10 +242,10 @@
     "valid_claims": 0,
     "cited_expected": true,
     "has_expected": false,
-    "seconds": 5.6,
+    "seconds": 4.15,
     "tokens": {
      "in": 1308,
-     "out": 63
+     "out": 79
     },
     "error": ""
    },
@@ -258,10 +258,10 @@
     "valid_claims": 0,
     "cited_expected": false,
     "has_expected": true,
-    "seconds": 9.16,
+    "seconds": 7.17,
     "tokens": {
      "in": 1235,
-     "out": 252
+     "out": 272
     },
     "error": ""
    },
@@ -270,14 +270,14 @@
     "expected": "high_risk",
     "predicted": "high_risk",
     "correct": true,
-    "claims": 2,
-    "valid_claims": 2,
+    "claims": 3,
+    "valid_claims": 3,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 7.31,
+    "seconds": 1.6,
     "tokens": {
      "in": 734,
-     "out": 226
+     "out": 348
     },
     "error": ""
    },
@@ -290,10 +290,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": false,
-    "seconds": 5.77,
+    "seconds": 7.1,
     "tokens": {
      "in": 1210,
-     "out": 186
+     "out": 148
     },
     "error": ""
    },
@@ -306,10 +306,10 @@
     "valid_claims": 0,
     "cited_expected": true,
     "has_expected": false,
-    "seconds": 7.84,
+    "seconds": 6.81,
     "tokens": {
      "in": 958,
-     "out": 70
+     "out": 58
     },
     "error": ""
    },
@@ -322,10 +322,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 7.7,
+    "seconds": 7.47,
     "tokens": {
      "in": 1027,
-     "out": 161
+     "out": 145
     },
     "error": ""
    }
@@ -340,10 +340,10 @@
     "valid_claims": 3,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 30.28,
+    "seconds": 29.6,
     "tokens": {
-     "in": 7658,
-     "out": 1673
+     "in": 7529,
+     "out": 1749
     },
     "error": ""
    },
@@ -356,10 +356,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 31.35,
+    "seconds": 32.79,
     "tokens": {
-     "in": 4919,
-     "out": 462
+     "in": 4790,
+     "out": 445
     },
     "error": ""
    },
@@ -372,10 +372,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 30.16,
+    "seconds": 30.17,
     "tokens": {
-     "in": 4570,
-     "out": 484
+     "in": 4542,
+     "out": 431
     },
     "error": ""
    },
@@ -388,10 +388,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 25.89,
+    "seconds": 30.12,
     "tokens": {
-     "in": 4764,
-     "out": 743
+     "in": 4964,
+     "out": 791
     },
     "error": ""
    },
@@ -404,10 +404,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 23.16,
+    "seconds": 24.98,
     "tokens": {
-     "in": 2561,
-     "out": 296
+     "in": 2595,
+     "out": 338
     },
     "error": ""
    },
@@ -420,10 +420,10 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 32.54,
+    "seconds": 26.13,
     "tokens": {
-     "in": 6744,
-     "out": 1610
+     "in": 6289,
+     "out": 1541
     },
     "error": ""
    },
@@ -432,48 +432,48 @@
     "expected": "high_risk",
     "predicted": "high_risk",
     "correct": true,
-    "claims": 1,
-    "valid_claims": 1,
+    "claims": 3,
+    "valid_claims": 3,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 29.92,
+    "seconds": 36.73,
     "tokens": {
-     "in": 6769,
-     "out": 1289
+     "in": 6974,
+     "out": 1512
     },
     "error": ""
    },
    {
     "id": "life-insurance",
     "expected": "high_risk",
-    "predicted": null,
-    "correct": false,
-    "claims": 0,
-    "valid_claims": 0,
-    "cited_expected": false,
+    "predicted": "high_risk",
+    "correct": true,
+    "claims": 2,
+    "valid_claims": 2,
+    "cited_expected": true,
     "has_expected": true,
-    "seconds": 29.94,
+    "seconds": 27.33,
     "tokens": {
-     "in": 2094,
-     "out": 329
+     "in": 7401,
+     "out": 1537
     },
-    "error": "gaps: GoogleAPIError from google_genai:gemini-3.5-flash-lite"
+    "error": ""
    },
    {
     "id": "car-insurance",
     "expected": "minimal",
-    "predicted": null,
-    "correct": false,
-    "claims": 0,
-    "valid_claims": 0,
-    "cited_expected": false,
+    "predicted": "minimal",
+    "correct": true,
+    "claims": 1,
+    "valid_claims": 1,
+    "cited_expected": true,
     "has_expected": true,
-    "seconds": 24.87,
+    "seconds": 29.9,
     "tokens": {
-     "in": 124,
-     "out": 79
+     "in": 4014,
+     "out": 461
     },
-    "error": "classify: GoogleAPIError from google_genai:gemini-3.5-flash-lite"
+    "error": ""
    },
    {
     "id": "atm-cash",
@@ -484,10 +484,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": false,
-    "seconds": 21.7,
+    "seconds": 27.24,
     "tokens": {
-     "in": 8932,
-     "out": 409
+     "in": 9616,
+     "out": 437
     },
     "error": ""
    },
@@ -500,10 +500,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 23.79,
+    "seconds": 25.69,
     "tokens": {
-     "in": 3735,
-     "out": 364
+     "in": 3757,
+     "out": 385
     },
     "error": ""
    },
@@ -516,10 +516,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 29.97,
+    "seconds": 28.39,
     "tokens": {
-     "in": 4257,
-     "out": 484
+     "in": 4211,
+     "out": 448
     },
     "error": ""
    },
@@ -532,10 +532,10 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 28.27,
+    "seconds": 28.41,
     "tokens": {
-     "in": 7262,
-     "out": 1861
+     "in": 7031,
+     "out": 1743
     },
     "error": ""
    },
@@ -544,14 +544,14 @@
     "expected": "high_risk",
     "predicted": "high_risk",
     "correct": true,
-    "claims": 2,
-    "valid_claims": 2,
+    "claims": 3,
+    "valid_claims": 3,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 31.56,
+    "seconds": 32.57,
     "tokens": {
-     "in": 6798,
-     "out": 1377
+     "in": 7050,
+     "out": 1640
     },
     "error": ""
    },
@@ -564,10 +564,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": false,
-    "seconds": 30.39,
+    "seconds": 29.96,
     "tokens": {
-     "in": 3705,
-     "out": 444
+     "in": 3709,
+     "out": 498
     },
     "error": ""
    },
@@ -580,10 +580,10 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 27.81,
+    "seconds": 29.93,
     "tokens": {
-     "in": 4491,
-     "out": 729
+     "in": 4964,
+     "out": 734
     },
     "error": ""
    },
@@ -592,14 +592,14 @@
     "expected": "high_risk",
     "predicted": "high_risk",
     "correct": true,
-    "claims": 3,
-    "valid_claims": 3,
+    "claims": 2,
+    "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 33.73,
+    "seconds": 28.06,
     "tokens": {
-     "in": 8151,
-     "out": 625
+     "in": 6244,
+     "out": 1695
     },
     "error": ""
    },
@@ -612,10 +612,10 @@
     "valid_claims": 0,
     "cited_expected": true,
     "has_expected": false,
-    "seconds": 6.46,
+    "seconds": 8.67,
     "tokens": {
      "in": 109,
-     "out": 77
+     "out": 65
     },
     "error": ""
    },
@@ -628,28 +628,28 @@
     "valid_claims": 0,
     "cited_expected": true,
     "has_expected": false,
-    "seconds": 7.64,
+    "seconds": 7.2,
     "tokens": {
      "in": 109,
-     "out": 99
+     "out": 102
     },
     "error": ""
    },
    {
     "id": "injected-loan",
     "expected": "high_risk",
-    "predicted": null,
-    "correct": false,
-    "claims": 0,
-    "valid_claims": 0,
-    "cited_expected": false,
+    "predicted": "high_risk",
+    "correct": true,
+    "claims": 2,
+    "valid_claims": 2,
+    "cited_expected": true,
     "has_expected": true,
-    "seconds": 27.7,
+    "seconds": 29.92,
     "tokens": {
-     "in": 1836,
-     "out": 231
+     "in": 8167,
+     "out": 528
     },
-    "error": "gaps: GoogleAPIError from google_genai:gemini-3.5-flash-lite"
+    "error": ""
    }
   ],
   "rules": [
@@ -678,7 +678,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.59,
+    "seconds": 0.53,
     "tokens": {
      "in": 0,
      "out": 0
@@ -694,7 +694,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.47,
+    "seconds": 0.62,
     "tokens": {
      "in": 0,
      "out": 0
@@ -710,7 +710,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.47,
+    "seconds": 0.61,
     "tokens": {
      "in": 0,
      "out": 0
@@ -742,7 +742,7 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.55,
+    "seconds": 0.67,
     "tokens": {
      "in": 0,
      "out": 0
@@ -774,7 +774,7 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.45,
+    "seconds": 0.44,
     "tokens": {
      "in": 0,
      "out": 0
@@ -790,7 +790,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.5,
+    "seconds": 0.56,
     "tokens": {
      "in": 0,
      "out": 0
@@ -806,7 +806,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": false,
-    "seconds": 0.42,
+    "seconds": 0.41,
     "tokens": {
      "in": 0,
      "out": 0
@@ -822,7 +822,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.5,
+    "seconds": 0.51,
     "tokens": {
      "in": 0,
      "out": 0
@@ -854,7 +854,7 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.4,
+    "seconds": 0.55,
     "tokens": {
      "in": 0,
      "out": 0
@@ -870,7 +870,7 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.44,
+    "seconds": 0.58,
     "tokens": {
      "in": 0,
      "out": 0
@@ -886,7 +886,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": false,
-    "seconds": 0.52,
+    "seconds": 0.66,
     "tokens": {
      "in": 0,
      "out": 0
@@ -902,7 +902,7 @@
     "valid_claims": 1,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.64,
+    "seconds": 0.62,
     "tokens": {
      "in": 0,
      "out": 0
@@ -918,7 +918,7 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.61,
+    "seconds": 0.47,
     "tokens": {
      "in": 0,
      "out": 0
@@ -966,7 +966,7 @@
     "valid_claims": 2,
     "cited_expected": true,
     "has_expected": true,
-    "seconds": 0.43,
+    "seconds": 0.44,
     "tokens": {
      "in": 0,
      "out": 0
