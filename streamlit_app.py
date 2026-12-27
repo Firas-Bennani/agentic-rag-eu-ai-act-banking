@@ -98,7 +98,10 @@ def show_audit(audit_id: str) -> None:
     c = state["classification"]
     st.html(ui.verdict(c))
     if state.get("error"):
-        st.error("The AI model did not answer, so the audit stopped. Wait a minute and try again.")
+        if "RateLimit" in state["error"] or " 429" in state["error"]:
+            st.error("The free AI limit is used up for now. Try again in a minute, or tomorrow if it continues.")
+        else:
+            st.error("The AI model did not answer, so the audit stopped. Wait a minute and try again.")
     if state.get("warnings"):
         st.warning("The description contains text that looks like instructions to the auditor. It was not obeyed.")
     if state.get("facts"):

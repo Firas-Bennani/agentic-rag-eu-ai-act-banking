@@ -71,7 +71,7 @@ def test_bad_replies_make_the_auditor_abstain(server, retriever, failure):
 
 
 def test_gemini_client_is_installed_and_accepts_the_schemas(monkeypatch):
-    monkeypatch.setattr(settings, "llm_model", "google_genai:gemini-3.8-flash")
+    monkeypatch.setattr(settings, "llm_model", "google_genai:gemini-3.5-flash-lite")
     monkeypatch.setattr(settings, "google_api_key", "test-key")
     monkeypatch.setenv("GOOGLE_API_KEY", "test-key")
     from auditor.schemas import Classification, Critique, GapAnalysis, SystemProfile

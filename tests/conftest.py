@@ -81,8 +81,10 @@ class FakeLLM:
 def law():
     """The real AI Act, searched by keyword so that no model download is needed."""
     old, settings.search_mode = settings.search_mode, "keyword"
-    yield Retriever(load())
-    settings.search_mode = old
+    try:
+        return Retriever(load())
+    finally:
+        settings.search_mode = old
 
 
 @pytest.fixture(scope="session")

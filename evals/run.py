@@ -13,18 +13,19 @@ from statistics import mean, median
 
 from langgraph.checkpoint.memory import InMemorySaver
 
-from auditor import baseline
+from auditor import baseline, prompts, security
 from auditor.config import ROOT, settings
 from auditor.corpus import load
 from auditor.llm import ChatLLM, LLMError
 from auditor.retrieval import Retriever
 from auditor.rules import RuleEngine
-from auditor.schemas import Claim, Risk
+from auditor.schemas import Claim, Risk, SystemProfile
 from auditor.verify import problem
 from auditor.workflow import Auditor
 
 WORDING = json.loads((ROOT / "evals" / "wording.json").read_text(encoding="utf-8"))
 CASES = json.loads((ROOT / "evals" / "cases.json").read_text(encoding="utf-8"))
+MAX_FAILED = 2  # more failed calls than this and the scores would mean nothing
 
 
 def retrieval_scores(retriever: Retriever, cases: list[dict]) -> dict[str, float]:
@@ -120,6 +121,14 @@ def wording_scores(retriever: Retriever) -> str:
     return "\n".join(lines)
 
 
+def check_model(llm: ChatLLM) -> None:
+    """One cheap call first, so a bad key or an empty quota stops the run at once."""
+    try:
+        llm.structured(prompts.INTAKE, security.fence(CASES[0]["description"]), SystemProfile)
+    except LLMError as e:
+        raise SystemExit(f"The AI model is not available: {e}. Nothing was published.") from e
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-ai", action="store_true", help="skip everything that calls a paid or limited model")
@@ -149,12 +158,27 @@ def main() -> None:
         auditors["auditor"] = Auditor(retriever, llm, InMemorySaver())
         if retriever.keyword_only:
             raise SystemExit("The comparison needs the search models. Check your internet connection.")
+    if use_ai:
+        check_model(llm)
     results: dict[str, list[dict]] = {k: [] for k in kinds}
     for case in cases:
         for kind, rows in results.items():
             rows.append(run_case(kind, case, retriever, auditors.get(kind), llm))
             r = rows[-1]
-            print(f"{'ok ' if r['correct'] else 'BAD'} {kind:8} {case['id']:18} {r['predicted']} {r['error']}")
+            print(
+                f"{'ok ' if r['correct'] else 'BAD'} {kind:8} {case['id']:18} {r['predicted']} {r['error']}", flush=True
+            )
+            if [bool(x["error"]) for x in rows[-3:]] == [True] * 3:
+                raise SystemExit(
+                    "Three calls in a row failed, so nothing was published. The free limit may be used up."
+                )
+    for kind, rows in results.items():  # one more try for calls that failed, not for wrong answers
+        for n, case in enumerate(cases):
+            if rows[n]["error"]:
+                rows[n] = run_case(kind, case, retriever, auditors.get(kind), llm)
+        failed = sum(bool(r["error"]) for r in rows)
+        if failed > MAX_FAILED:
+            raise SystemExit(f"{failed} {kind} runs failed, so nothing was published.")
 
     titles = {"basic": "Basic RAG", "auditor": "This auditor (AI)", "rules": "Rule-based mode"}
     summary = table({titles[k]: summarise(rows) for k, rows in results.items()})

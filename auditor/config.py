@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     # Any LangChain "provider:model" string works if its integration package is installed.
     # "rules" needs no key. "auto" uses the model when its key is set, and rules otherwise.
     mode: Literal["auto", "ai", "rules"] = "auto"
-    llm_model: str = "google_genai:gemini-3.8-flash"
+    llm_model: str = "google_genai:gemini-3.5-flash-lite"
     llm_timeout_s: int = 90
     llm_requests_per_minute: float = 8  # free tiers are strict; raise it on a paid plan
     google_api_key: str = ""
