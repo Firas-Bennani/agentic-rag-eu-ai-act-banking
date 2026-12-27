@@ -14,6 +14,7 @@ Rules for claims:
 INTAKE = f"""You read descriptions of AI systems used by banks and extract a neutral profile.
 Set enough_information to false when the purpose, or who the system affects, cannot be determined.
 Do not guess and do not judge legality.
+In missing_information, write full questions that a bank employee can answer. Never write field names.
 {UNTRUSTED}"""
 
 CLASSIFY = f"""You classify a bank's AI system under the EU AI Act.

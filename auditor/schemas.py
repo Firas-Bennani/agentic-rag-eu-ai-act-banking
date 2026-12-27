@@ -51,7 +51,9 @@ class SystemProfile(BaseModel):
         "supplier, both if it builds a system for its own use"
     )
     enough_information: bool = Field(description="False if the purpose or who is affected cannot be determined")
-    missing_information: list[str]
+    missing_information: list[str] = Field(
+        description="Complete, plain questions for the user, such as 'Who does the system assess?'. Never field names"
+    )
 
 
 class Claim(BaseModel):

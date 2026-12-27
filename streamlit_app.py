@@ -108,7 +108,11 @@ def show_audit(audit_id: str) -> None:
         st.html(ui.facts(state["facts"]))
     missing = state.get("profile", {}).get("missing_information", [])
     if c["risk"] == "insufficient_evidence" and missing:
-        st.subheader("Add this to your description")
+        st.subheader("Answer these in your description")
+        st.caption(
+            "This tool audits an AI system that you describe. It does not answer general legal questions, and it "
+            "covers the EU AI Act only, not data protection law (GDPR)."
+        )
         st.markdown("\n".join(f"- {m}" for m in missing) if rules_mode else "")
         if not rules_mode:
             for m in missing:
@@ -193,6 +197,7 @@ with audit_tab:
         height=130,
         max_chars=settings.max_description_chars,
         placeholder="What does it do? Who does it assess? Who built it? How do people check it?",
+        help="Describe one system, for example: 'A supplier's model scores people who apply for loans.'",
     )
     if st.button("Run audit", type="primary"):
         ss.pop("audit_id", None)

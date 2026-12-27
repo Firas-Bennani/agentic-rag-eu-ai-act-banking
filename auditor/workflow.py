@@ -64,6 +64,20 @@ def show(provisions: list[Provision]) -> str:
     return "\n\n".join(f"[{p.id}] {p.title}\n{p.text}" for p in provisions)
 
 
+QUESTIONS = {
+    "purpose": "What does the system do, and what is its result used for?",
+    "use_cases": "What is it used for: loans, fraud, hiring, customer service, or something else?",
+    "affected_people": "Who does it assess or affect: individuals, companies or employees?",
+    "role": "Did the bank build it, or buy it from a supplier?",
+}
+
+
+def as_questions(missing: list[str]) -> list[str]:
+    """Models sometimes answer with field names. Users should only see questions."""
+    asked = [QUESTIONS.get(m.strip().lower().replace(" ", "_"), m) for m in missing if m.strip()]
+    return list(dict.fromkeys(asked)) or [QUESTIONS["purpose"], QUESTIONS["affected_people"]]
+
+
 class Auditor:
     def __init__(self, retriever: Retriever, llm: LLM | None = None, checkpointer: BaseCheckpointSaver | None = None):
         self.retriever = retriever
@@ -85,6 +99,7 @@ class Auditor:
             "_usage": usage,
         }
         if not profile.enough_information:
+            out["profile"]["missing_information"] = as_questions(profile.missing_information)
             out["classification"] = Classification(
                 risk=Risk.INSUFFICIENT,
                 reasoning="The description does not say enough to classify the system.",

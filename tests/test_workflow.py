@@ -130,3 +130,12 @@ def test_waiting_audit_survives_a_restart(retriever, tmp_path, monkeypatch):
     assert restarted.status(audit) == "awaiting_approval"
     restarted.decide(audit, True, "Amina")
     assert restarted.llm.calls == [] and "Amina" in restarted.state(audit)["report"]
+
+
+@pytest.mark.parametrize("missing", [["purpose", "affected_people"], [], ["Purpose", "purpose", " "]])
+def test_users_see_questions_and_never_field_names(make, missing):
+    profile = dict(purpose="Unknown", use_cases=["other"], affected_people="unknown", role="unknown",
+                   enough_information=False, missing_information=missing)  # fmt: skip
+    a = make(SystemProfile=profile)
+    shown = a.state(a.start("Can I save my clients' data?"))["profile"]["missing_information"]
+    assert shown and all(q.endswith("?") for q in shown) and len(shown) == len(set(shown))
